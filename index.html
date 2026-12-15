@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lucky Arcade – Mini Games</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23ffc83d' stroke='%238a4a00' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%235a3fd0'/%3E%3Cpath d='M20 41 18.5 25 26 31.5 32 20 38 31.5 45.5 25 44 41Z' fill='%23ffc83d' stroke='%237a3a00' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Bộ biểu tượng SVG gốc (tự vẽ, không dùng tài sản bên thứ ba) -->
+<svg id="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb3b3"/><stop offset="0.55" stop-color="#f0455f"/><stop offset="1" stop-color="#c41636"/>
+    </linearGradient>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8c4"/><stop offset="0.45" stop-color="#ffc83d"/><stop offset="1" stop-color="#e07f00"/>
+    </linearGradient>
+    <linearGradient id="g-yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff9a8"/><stop offset="0.5" stop-color="#ffd21f"/><stop offset="1" stop-color="#e09a00"/>
+    </linearGradient>
+    <linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8f7ff"/><stop offset="0.5" stop-color="#41c9ff"/><stop offset="1" stop-color="#6a5cff"/>
+    </linearGradient>
+    <linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8ffc2"/><stop offset="0.5" stop-color="#3fdc8a"/><stop offset="1" stop-color="#0f8f4a"/>
+    </linearGradient>
+    <linearGradient id="g-purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d6c9ff"/><stop offset="0.5" stop-color="#9a7dff"/><stop offset="1" stop-color="#5a3fd0"/>
+    </linearGradient>
+    <linearGradient id="m-purple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9b6ff"/><stop offset="0.5" stop-color="#7b58f0"/><stop offset="1" stop-color="#3a1f9e"/>
+    </linearGradient>
+    <linearGradient id="m-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8f5ff"/><stop offset="0.5" stop-color="#2fc0ea"/><stop offset="1" stop-color="#1765a8"/>
+    </linearGradient>
+    <linearGradient id="m-magenta" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3e6"/><stop offset="0.5" stop-color="#ef4fa8"/><stop offset="1" stop-color="#8a1878"/>
+    </linearGradient>
+    <linearGradient id="m-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6c9"/><stop offset="1" stop-color="#f2b083"/>
+    </linearGradient>
+    <linearGradient id="m-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1150"/><stop offset="1" stop-color="#0d0730"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="sym-logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="url(#g-gold)" stroke="#8a4a00" stroke-width="2.5"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#fff8c4" stroke-width="2" stroke-dasharray="2.5 3" opacity="0.9"/>
+    <circle cx="32" cy="32" r="21.5" fill="url(#m-purple)" stroke="#5a2fd6" stroke-width="1.5"/>
+    <path d="M20 41 L18.5 25 L26 31.5 L32 20 L38 31.5 L45.5 25 L44 41 Z" fill="url(#g-gold)" stroke="#7a3a00" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="20" y="41" width="24" height="5" rx="2" fill="url(#g-gold)" stroke="#7a3a00" stroke-width="1.5"/>
+    <circle cx="32" cy="26" r="1.8" fill="#e03b52"/>
+    <circle cx="23.5" cy="29.5" r="1.5" fill="#41c9ff"/>
+    <circle cx="40.5" cy="29.5" r="1.5" fill="#41c9ff"/>
+    <path d="M49 10 L50.6 14.4 L55 16 L50.6 17.6 L49 22 L47.4 17.6 L43 16 L47.4 14.4 Z" fill="#fffbe0"/>
+  </symbol>
+
+  <symbol id="sym-cherry" viewBox="0 0 64 64">
+    <path d="M22 32 Q30 15 41 11" fill="none" stroke="#2f7d32" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44 36 Q43 21 41 11" fill="none" stroke="#2f7d32" stroke-width="3" stroke-linecap="round"/>
+    <path d="M41 11 Q53 4 58 13 Q49 21 41 11 Z" fill="#4fc24f" stroke="#23702a" stroke-width="1.5"/>
+    <circle cx="21" cy="44" r="13" fill="url(#g-red)" stroke="#7a0c20" stroke-width="1.5"/>
+    <circle cx="45" cy="48" r="13" fill="url(#g-red)" stroke="#7a0c20" stroke-width="1.5"/>
+    <ellipse cx="16" cy="39" rx="3.2" ry="2" fill="#fff" opacity="0.6" transform="rotate(-35 16 39)"/>
+    <ellipse cx="40" cy="43" rx="3.2" ry="2" fill="#fff" opacity="0.6" transform="rotate(-35 40 43)"/>
+  </symbol>
+
+  <symbol id="sym-lemon" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="35" rx="23" ry="15" fill="url(#g-yellow)" stroke="#b27a00" stroke-width="1.5" transform="rotate(-20 32 35)"/>
+    <ellipse cx="24" cy="28" rx="7" ry="3" fill="#fff" opacity="0.55" transform="rotate(-20 24 28)"/>
+    <ellipse cx="44" cy="16" rx="7" ry="3.5" fill="#4fc24f" stroke="#23702a" stroke-width="1.2" transform="rotate(-25 44 16)"/>
+  </symbol>
+
+  <symbol id="sym-bell" viewBox="0 0 64 64">
+    <circle cx="32" cy="9" r="4.5" fill="url(#g-gold)" stroke="#9a5b00" stroke-width="1.5"/>
+    <path d="M32 11 C20 11 18 24 17 34 C16 42 12 44 12 49 L52 49 C52 44 48 42 47 34 C46 24 44 11 32 11 Z" fill="url(#g-gold)" stroke="#9a5b00" stroke-width="1.5" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="28" rx="3" ry="7" fill="#fff" opacity="0.5" transform="rotate(-12 26 28)"/>
+    <circle cx="32" cy="54" r="6" fill="#e0a21a" stroke="#9a5b00" stroke-width="1.5"/>
+  </symbol>
+
+  <symbol id="sym-star" viewBox="0 0 64 64">
+    <polygon points="32,9 38.5,26.1 56.7,27 42.5,38.4 47.3,56 32,46 16.7,56 21.5,38.4 7.3,27 25.5,26.1" fill="url(#g-gold)" stroke="#a36200" stroke-width="1.8" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="29" rx="3.5" ry="5" fill="#fff" opacity="0.5" transform="rotate(-25 26 29)"/>
+  </symbol>
+
+  <symbol id="sym-diamond" viewBox="0 0 64 64">
+    <path d="M10 25 L22 11 H42 L54 25 L32 55 Z" fill="url(#g-cyan)" stroke="#0b6d9e" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M10 25 H54" stroke="#0b6d9e" stroke-width="1.3" opacity="0.65"/>
+    <path d="M22 11 L27 25 L32 55 L37 25 L42 11" fill="none" stroke="#0b6d9e" stroke-width="1.3" opacity="0.55"/>
+    <path d="M27 25 H37" stroke="#0b6d9e" stroke-width="1.3" opacity="0.55"/>
+    <path d="M22 11 L27 25 H10 Z" fill="#fff" opacity="0.3"/>
+    <path d="M42 11 L37 25 H54 Z" fill="#1f3fa8" opacity="0.18"/>
+  </symbol>
+
+  <symbol id="sym-seven" viewBox="0 0 64 64">
+    <text x="32" y="50" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="46" font-weight="900" fill="url(#g-gold)" stroke="#8a4a00" stroke-width="2.2" paint-order="stroke">7</text>
+  </symbol>
+
+  <symbol id="sym-clover" viewBox="0 0 64 64">
+    <path d="M32 44 Q35 54 28 61" fill="none" stroke="#1b7a3a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="22" cy="25" r="10.5" fill="url(#g-green)" stroke="#11702f" stroke-width="1.6"/>
+    <circle cx="42" cy="25" r="10.5" fill="url(#g-green)" stroke="#11702f" stroke-width="1.6"/>
+    <circle cx="22" cy="43" r="10.5" fill="url(#g-green)" stroke="#11702f" stroke-width="1.6"/>
+    <circle cx="42" cy="43" r="10.5" fill="url(#g-green)" stroke="#11702f" stroke-width="1.6"/>
+    <circle cx="32" cy="34" r="4.5" fill="#e9ffe9" opacity="0.85"/>
+  </symbol>
+
+  <symbol id="sym-dice" viewBox="0 0 64 64">
+    <rect x="11" y="11" width="42" height="42" rx="9" fill="#ffffff" stroke="#b9c2e8" stroke-width="2.5"/>
+    <circle cx="22" cy="22" r="3.6" fill="#e03b52"/>
+    <circle cx="42" cy="22" r="3.6" fill="#e03b52"/>
+    <circle cx="32" cy="32" r="3.6" fill="#e03b52"/>
+    <circle cx="22" cy="42" r="3.6" fill="#e03b52"/>
+    <circle cx="42" cy="42" r="3.6" fill="#e03b52"/>
+  </symbol>
+
+  <symbol id="sym-watermelon" viewBox="0 0 64 64">
+    <path d="M6 22 H58 A26 26 0 0 1 6 22 Z" fill="#2fd07a" stroke="#128a4a" stroke-width="1.5"/>
+    <path d="M11 24 H53 A21 21 0 0 1 11 24 Z" fill="#ff5d6c"/>
+    <ellipse cx="24" cy="31" rx="2.4" ry="3.4" fill="#2b1b2f" transform="rotate(18 24 31)"/>
+    <ellipse cx="34" cy="37" rx="2.4" ry="3.4" fill="#2b1b2f"/>
+    <ellipse cx="41" cy="29" rx="2.4" ry="3.4" fill="#2b1b2f" transform="rotate(-18 41 29)"/>
+  </symbol>
+
+  <symbol id="sym-gift" viewBox="0 0 64 64">
+    <rect x="12" y="27" width="40" height="27" rx="4" fill="url(#g-purple)" stroke="#43259a" stroke-width="1.8"/>
+    <rect x="9" y="18" width="46" height="11" rx="3" fill="#b7a2ff" stroke="#43259a" stroke-width="1.8"/>
+    <rect x="28" y="18" width="8" height="36" fill="url(#g-gold)" stroke="#9a5b00" stroke-width="1.2"/>
+    <circle cx="24" cy="13" r="6" fill="url(#g-gold)" stroke="#9a5b00" stroke-width="1.5"/>
+    <circle cx="40" cy="13" r="6" fill="url(#g-gold)" stroke="#9a5b00" stroke-width="1.5"/>
+    <circle cx="32" cy="14" r="3.2" fill="#ff9d2e" stroke="#9a5b00" stroke-width="1.2"/>
+  </symbol>
+
+  <!-- ===== Nhân vật gốc tự vẽ cho lobby (không sao chép từ app nào) ===== -->
+  <symbol id="sym-avatar" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="url(#m-purple)" stroke="#ffc83d" stroke-width="3.5"/>
+    <circle cx="23" cy="29" r="4.5" fill="#fff"/><circle cx="41" cy="29" r="4.5" fill="#fff"/>
+    <circle cx="24" cy="30" r="2.2" fill="#23106b"/><circle cx="42" cy="30" r="2.2" fill="#23106b"/>
+    <path d="M22 40 Q32 49 42 40" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="17" cy="38" r="4" fill="#ff8fc4" opacity="0.7"/><circle cx="47" cy="38" r="4" fill="#ff8fc4" opacity="0.7"/>
+  </symbol>
+
+  <symbol id="sym-mascot-slots" viewBox="0 0 200 200">
+    <path d="M100 40 V20" stroke="#ffc83d" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="100" cy="14" r="10" fill="url(#g-gold)" stroke="#a36200" stroke-width="3"/>
+    <rect x="58" y="162" width="36" height="16" rx="8" fill="#3a1f9e" stroke="#1c0d55" stroke-width="3"/>
+    <rect x="106" y="162" width="36" height="16" rx="8" fill="#3a1f9e" stroke="#1c0d55" stroke-width="3"/>
+    <rect x="38" y="42" width="124" height="124" rx="28" fill="url(#m-purple)" stroke="#23106b" stroke-width="5"/>
+    <circle cx="49" cy="72" r="6" fill="#ffe07a"/><circle cx="49" cy="94" r="6" fill="#ff7fb0"/><circle cx="49" cy="116" r="6" fill="#7df0ff"/>
+    <rect x="60" y="58" width="92" height="52" rx="12" fill="url(#m-screen)" stroke="#ffc83d" stroke-width="4"/>
+    <text x="77" y="95" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="900" fill="url(#g-gold)" stroke="#8a4a00" stroke-width="1.4" paint-order="stroke">7</text>
+    <text x="106" y="95" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="900" fill="url(#g-gold)" stroke="#8a4a00" stroke-width="1.4" paint-order="stroke">7</text>
+    <text x="135" y="95" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="900" fill="url(#g-gold)" stroke="#8a4a00" stroke-width="1.4" paint-order="stroke">7</text>
+    <circle cx="80" cy="134" r="9" fill="#ffffff"/><circle cx="82" cy="135" r="4.5" fill="#1b1150"/>
+    <circle cx="120" cy="134" r="9" fill="#ffffff"/><circle cx="122" cy="135" r="4.5" fill="#1b1150"/>
+    <path d="M86 150 Q100 162 114 150" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="66" cy="148" r="6" fill="#ff8fc4" opacity="0.65"/><circle cx="134" cy="148" r="6" fill="#ff8fc4" opacity="0.65"/>
+    <path d="M28 44 L32 54 L42 58 L32 62 L28 72 L24 62 L14 58 L24 54 Z" fill="#fff3a6"/>
+    <path d="M172 100 L175 108 L183 111 L175 114 L172 122 L169 114 L161 111 L169 108 Z" fill="#fff3a6"/>
+    <path d="M166 34 L168.5 40 L174.5 42.5 L168.5 45 L166 51 L163.5 45 L157.5 42.5 L163.5 40 Z" fill="#ffffff" opacity="0.85"/>
+    <circle cx="24" cy="164" r="9" fill="url(#g-gold)" stroke="#a36200" stroke-width="2.5"/>
+    <circle cx="24" cy="164" r="5" fill="none" stroke="#fff3a6" stroke-width="1.5"/>
+    <circle cx="176" cy="156" r="8" fill="url(#g-gold)" stroke="#a36200" stroke-width="2.5"/>
+    <circle cx="176" cy="156" r="4.4" fill="none" stroke="#fff3a6" stroke-width="1.5"/>
+  </symbol>
+
+  <symbol id="sym-mascot-owl" viewBox="0 0 200 200">
+    <path d="M58 70 L46 38 L78 52 Z" fill="#1a7fb8" stroke="#0d456e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M142 70 L154 38 L122 52 Z" fill="#1a7fb8" stroke="#0d456e" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="42" cy="118" rx="16" ry="34" fill="#1a7fb8" stroke="#0d456e" stroke-width="4" transform="rotate(14 42 118)"/>
+    <ellipse cx="158" cy="118" rx="16" ry="34" fill="#1a7fb8" stroke="#0d456e" stroke-width="4" transform="rotate(-14 158 118)"/>
+    <ellipse cx="100" cy="104" rx="62" ry="66" fill="url(#m-teal)" stroke="#0d456e" stroke-width="5"/>
+    <ellipse cx="100" cy="120" rx="38" ry="40" fill="#eafcff" opacity="0.92"/>
+    <circle cx="74" cy="88" r="27" fill="#ffffff" stroke="#0d456e" stroke-width="3.5"/>
+    <circle cx="126" cy="88" r="27" fill="#ffffff" stroke="#0d456e" stroke-width="3.5"/>
+    <circle cx="76" cy="90" r="11" fill="#14294f"/><circle cx="72" cy="86" r="3.5" fill="#ffffff"/>
+    <circle cx="128" cy="90" r="11" fill="#14294f"/><circle cx="124" cy="86" r="3.5" fill="#ffffff"/>
+    <circle cx="74" cy="88" r="29" fill="none" stroke="#ffc83d" stroke-width="5"/>
+    <circle cx="126" cy="88" r="29" fill="none" stroke="#ffc83d" stroke-width="5"/>
+    <path d="M103 88 H97" stroke="#ffc83d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M100 98 L112 112 L88 112 Z" fill="#ff9d2e" stroke="#b85c00" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M78 168 v10 M78 178 l-8 6 M78 178 l8 6" fill="none" stroke="#ff9d2e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M122 168 v10 M122 178 l-8 6 M122 178 l8 6" fill="none" stroke="#ff9d2e" stroke-width="4" stroke-linecap="round"/>
+    <g transform="rotate(-12 66 160)">
+      <rect x="46" y="136" width="38" height="50" rx="7" fill="#fff8e6" stroke="#ffc83d" stroke-width="4"/>
+      <path d="M65 148 L68.5 158 L79 159 L71 166 L73.5 176.5 L65 170.5 L56.5 176.5 L59 166 L51 159 L61.5 158 Z" fill="#ffc83d" stroke="#a36200" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+    <g transform="rotate(12 134 160)">
+      <rect x="116" y="136" width="38" height="50" rx="7" fill="#f4ecff" stroke="#9a7dff" stroke-width="4"/>
+      <path d="M135 146 L147 158 L135 178 L123 158 Z" fill="#41c9ff" stroke="#0b6d9e" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+    <path d="M22 40 L25 48 L33 51 L25 54 L22 62 L19 54 L11 51 L19 48 Z" fill="#fff3a6" opacity="0.9"/>
+    <path d="M180 58 L182.5 65 L189.5 67.5 L182.5 70 L180 77 L177.5 70 L170.5 67.5 L177.5 65 Z" fill="#7df0ff" opacity="0.9"/>
+  </symbol>
+
+  <symbol id="sym-mascot-king" viewBox="0 0 200 200">
+    <g transform="rotate(-5 100 100)">
+      <rect x="44" y="24" width="112" height="152" rx="18" fill="#fff6ea" stroke="#ffc83d" stroke-width="6"/>
+      <rect x="54" y="34" width="92" height="132" rx="12" fill="none" stroke="#f0c36a" stroke-width="2.5"/>
+      <text x="59" y="54" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#e03b52">A</text>
+      <text x="61" y="70" font-family="Arial, sans-serif" font-size="18" fill="#e03b52">♥</text>
+      <text x="138" y="176" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#e03b52" transform="rotate(180 137 168)">A</text>
+      <path d="M62 156 Q100 128 138 156 L138 162 Q100 176 62 162 Z" fill="url(#m-magenta)" stroke="#7a1060" stroke-width="3"/>
+      <circle cx="100" cy="106" r="34" fill="url(#m-skin)" stroke="#b07a4a" stroke-width="3.5"/>
+      <path d="M68 82 L76 52 L89 68 L100 44 L111 68 L124 52 L132 82 Z" fill="url(#g-gold)" stroke="#a36200" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="100" cy="60" r="4" fill="#e03b52"/>
+      <circle cx="78" cy="68" r="3.5" fill="#41c9ff"/><circle cx="122" cy="68" r="3.5" fill="#41c9ff"/>
+      <circle cx="88" cy="104" r="4.5" fill="#2a1730"/>
+      <circle cx="112" cy="104" r="4.5" fill="#2a1730"/>
+      <path d="M86 113 Q93 108 100 114 Q107 108 114 113" fill="none" stroke="#7a3a2a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M89 121 Q100 129 111 121" fill="none" stroke="#7a3a2a" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="79" cy="114" r="5" fill="#ff9aa8" opacity="0.65"/><circle cx="121" cy="114" r="5" fill="#ff9aa8" opacity="0.65"/>
+    </g>
+    <path d="M26 36 L30 46 L40 50 L30 54 L26 64 L22 54 L12 50 L22 46 Z" fill="#fff3a6"/>
+    <path d="M170 132 L173 140 L181 143 L173 146 L170 154 L167 146 L159 143 L167 140 Z" fill="#fff3a6"/>
+    <text x="12" y="160" font-family="Arial, sans-serif" font-size="28" fill="#ff5d6c" opacity="0.9">♥</text>
+    <text x="158" y="66" font-family="Arial, sans-serif" font-size="24" fill="#7dffa8" opacity="0.85">♣</text>
+  </symbol>
+
+  <symbol id="sym-chips" viewBox="0 0 120 100">
+    <ellipse cx="34" cy="78" rx="30" ry="12" fill="#c41436" stroke="#7a0c20" stroke-width="3"/>
+    <ellipse cx="34" cy="70" rx="30" ry="12" fill="#f0455f" stroke="#7a0c20" stroke-width="3"/>
+    <ellipse cx="34" cy="62" rx="30" ry="12" fill="#c41436" stroke="#7a0c20" stroke-width="3"/>
+    <ellipse cx="34" cy="54" rx="30" ry="12" fill="#ff5d6c" stroke="#7a0c20" stroke-width="3"/>
+    <ellipse cx="34" cy="54" rx="18" ry="7" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.75"/>
+    <ellipse cx="88" cy="82" rx="27" ry="11" fill="#1b5fae" stroke="#0d3568" stroke-width="3"/>
+    <ellipse cx="88" cy="74" rx="27" ry="11" fill="#2c7fe0" stroke="#0d3568" stroke-width="3"/>
+    <ellipse cx="88" cy="66" rx="27" ry="11" fill="#4da3ff" stroke="#0d3568" stroke-width="3"/>
+    <ellipse cx="88" cy="66" rx="16" ry="6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.75"/>
+  </symbol>
+</svg>
+
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- ================= AUTH ================= -->
+<section id="view-auth" class="view active auth-view">
+  <div class="auth-card">
+    <div class="brand-big">
+      <span class="brand-icon"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-logo"></use></svg></span>
+      <div>
+        <h1>Lucky Arcade</h1>
+        <p class="tagline">3 mini game giải trí • Coin ảo, không đổi thưởng</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login" type="button">Đăng nhập</button>
+      <button class="tab-btn" data-tab="register" type="button">Đăng ký</button>
+    </div>
+
+    <form id="login-form" class="auth-form active" autocomplete="off">
+      <label>
+        Tên đăng nhập
+        <input id="login-username" class="input" type="text" placeholder="vd: admin" required>
+      </label>
+      <label>
+        Mật khẩu
+        <input id="login-password" class="input" type="password" placeholder="••••••" required>
+      </label>
+      <p id="login-error" class="form-error"></p>
+      <button class="btn btn-gold btn-block" type="submit">Đăng nhập</button>
+      <p class="hint">Tài khoản admin demo: <code>admin</code> / <code>admin123</code></p>
+    </form>
+
+    <form id="register-form" class="auth-form" autocomplete="off">
+      <label>
+        Tên đăng nhập (3–16 ký tự, a-z, 0-9, _)
+        <input id="register-username" class="input" type="text" placeholder="vd: player1" maxlength="16" required>
+      </label>
+      <label>
+        Mật khẩu (tối thiểu 4 ký tự)
+        <input id="register-password" class="input" type="password" placeholder="••••••" required>
+      </label>
+      <p id="register-error" class="form-error"></p>
+      <button class="btn btn-gold btn-block" type="submit">Tạo tài khoản</button>
+      <p class="hint">Tài khoản mới được tặng <b>1.000 coin</b> để chơi thử.</p>
+    </form>
+
+    <p class="disclaimer">⚠️ Website chỉ phục vụ mục đích giải trí, không cờ bạc, không nạp/rút tiền thật.</p>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="app-view" hidden>
+  <header class="topbar">
+    <div class="brand" id="brand-home" title="Về sảnh game"><svg class="sym brand-logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-logo"></use></svg><span>Lucky Arcade</span></div>
+    <nav class="topnav">
+      <button id="nav-lobby" class="nav-btn active" type="button">Sảnh game</button>
+      <button id="nav-admin" class="nav-btn" type="button" hidden>Quản trị</button>
+    </nav>
+    <div class="user-area">
+      <span class="coin-chip">🪙 <b id="coin-balance">0</b></span>
+      <span class="avatar" id="user-avatar" aria-hidden="true">?</span>
+      <span id="user-label" class="user-label"></span>
+      <span id="admin-badge" class="badge" hidden>ADMIN</span>
+      <button id="music-btn" class="music-btn" type="button" title="Tắt nhạc nền" aria-label="Bật/tắt nhạc nền" aria-pressed="true">🎵</button>
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============ LOBBY ============ -->
+    <section id="view-lobby" class="view">
+      <div class="lobby-skyline" aria-hidden="true">
+        <svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <pattern id="sky-win" width="16" height="20" patternUnits="userSpaceOnUse">
+              <rect x="4" y="6" width="5" height="8" rx="1" fill="#ffd75e" opacity="0.55"/>
+            </pattern>
+            <linearGradient id="sky-b1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2b1e7a"/><stop offset="1" stop-color="#150d4a"/>
+            </linearGradient>
+            <linearGradient id="sky-b2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d1460"/><stop offset="1" stop-color="#0d0836"/>
+            </linearGradient>
+          </defs>
+          <g fill="#ffffff">
+            <circle cx="120" cy="34" r="1.6" opacity="0.8"/>
+            <circle cx="310" cy="18" r="1.2" opacity="0.6"/>
+            <circle cx="520" cy="42" r="1.4" opacity="0.7"/>
+            <circle cx="760" cy="22" r="1.8" opacity="0.8"/>
+            <circle cx="980" cy="38" r="1.3" opacity="0.65"/>
+            <circle cx="1130" cy="16" r="1.5" opacity="0.75"/>
+          </g>
+          <g fill="url(#sky-b2)">
+            <rect x="0" y="82" width="86" height="98"/>
+            <rect x="96" y="58" width="64" height="122"/>
+            <rect x="170" y="96" width="92" height="84"/>
+            <rect x="272" y="66" width="58" height="114"/>
+            <rect x="340" y="102" width="104" height="78"/>
+            <rect x="454" y="52" width="66" height="128"/>
+            <rect x="530" y="88" width="88" height="92"/>
+            <rect x="628" y="70" width="60" height="110"/>
+            <rect x="698" y="104" width="96" height="76"/>
+            <rect x="804" y="60" width="62" height="120"/>
+            <rect x="876" y="92" width="90" height="88"/>
+            <rect x="976" y="64" width="58" height="116"/>
+            <rect x="1044" y="94" width="84" height="86"/>
+            <rect x="1138" y="70" width="62" height="110"/>
+          </g>
+          <g>
+            <rect x="40" y="112" width="74" height="68" fill="url(#sky-b1)"/>
+            <rect x="40" y="112" width="74" height="68" fill="url(#sky-win)" opacity="0.7"/>
+            <rect x="140" y="88" width="64" height="92" fill="url(#sky-b1)"/>
+            <rect x="140" y="88" width="64" height="92" fill="url(#sky-win)" opacity="0.85"/>
+            <rect x="222" y="124" width="86" height="56" fill="url(#sky-b1)"/>
+            <rect x="222" y="124" width="86" height="56" fill="url(#sky-win)" opacity="0.6"/>
+            <rect x="334" y="96" width="58" height="84" fill="url(#sky-b1)"/>
+            <rect x="334" y="96" width="58" height="84" fill="url(#sky-win)" opacity="0.8"/>
+            <rect x="420" y="118" width="82" height="62" fill="url(#sky-b1)"/>
+            <rect x="420" y="118" width="82" height="62" fill="url(#sky-win)" opacity="0.65"/>
+            <rect x="530" y="100" width="66" height="80" fill="url(#sky-b1)"/>
+            <rect x="530" y="100" width="66" height="80" fill="url(#sky-win)" opacity="0.8"/>
+            <rect x="622" y="126" width="92" height="54" fill="url(#sky-b1)"/>
+            <rect x="622" y="126" width="92" height="54" fill="url(#sky-win)" opacity="0.6"/>
+            <rect x="742" y="94" width="60" height="86" fill="url(#sky-b1)"/>
+            <rect x="742" y="94" width="60" height="86" fill="url(#sky-win)" opacity="0.85"/>
+            <rect x="828" y="120" width="84" height="60" fill="url(#sky-b1)"/>
+            <rect x="828" y="120" width="84" height="60" fill="url(#sky-win)" opacity="0.65"/>
+            <rect x="940" y="98" width="62" height="82" fill="url(#sky-b1)"/>
+            <rect x="940" y="98" width="62" height="82" fill="url(#sky-win)" opacity="0.8"/>
+            <rect x="1030" y="122" width="88" height="58" fill="url(#sky-b1)"/>
+            <rect x="1030" y="122" width="88" height="58" fill="url(#sky-win)" opacity="0.65"/>
+          </g>
+          <g class="sky-neon">
+            <rect x="150" y="74" width="44" height="6" rx="3" fill="#ff7fd0"/>
+            <rect x="466" y="64" width="42" height="6" rx="3" fill="#6fe4ff"/>
+            <rect x="812" y="52" width="46" height="6" rx="3" fill="#ffc83d"/>
+            <rect x="986" y="56" width="38" height="6" rx="3" fill="#7dffa8"/>
+            <circle cx="366" cy="88" r="4" fill="#ffc83d"/>
+            <circle cx="772" cy="84" r="4" fill="#6fe4ff"/>
+          </g>
+          <rect x="0" y="160" width="1200" height="20" fill="#150d4a"/>
+        </svg>
+      </div>
+      <div class="lobby-hero">
+        <div class="lobby-banner">
+          <div class="lobby-avatar" aria-hidden="true"><svg class="sym" viewBox="0 0 64 64"><use href="#sym-avatar"></use></svg></div>
+          <div class="lobby-hello">
+            <small>CHÀO MỪNG TRỞ LẠI</small>
+            <h2>Xin chào, <span id="lobby-hello"></span> 👋</h2>
+          </div>
+          <div class="lobby-level"><span>Lv. <b id="lobby-level">1</b></span></div>
+          <div class="hero-coins">
+            <span class="coin-ico">🪙</span>
+            <div>
+              <small>Số dư coin</small>
+              <strong id="lobby-balance">0</strong>
+            </div>
+          </div>
+        </div>
+        <button class="lobby-promo" id="lobby-promo" type="button" title="Nhận quà miễn phí">
+          <span class="promo-fire">🎁</span>
+          <span class="promo-text"><b>QUÀ MIỄN PHÍ</b><small>+100 coin mỗi phút</small></span>
+          <span class="promo-cta" id="lobby-promo-cta">NHẬN 🎁</span>
+        </button>
+      </div>
+
+      <div class="lobby-rail" aria-label="Lối tắt">
+        <button class="rail-btn" id="rail-home" type="button" title="Sảnh game">🏠</button>
+        <button class="rail-btn" data-game="slots" type="button" title="Lucky Reels">🎰</button>
+        <button class="rail-btn" data-game="memory" type="button" title="Memory Match">🧠</button>
+        <button class="rail-btn" data-game="highlow" type="button" title="High or Low">🃏</button>
+        <button class="rail-btn" id="rail-leaderboard" type="button" title="Bảng xếp hạng">🏆</button>
+        <button class="rail-btn" id="rail-admin-btn" type="button" title="Quản trị" hidden>🛠</button>
+      </div>
+
+      <div class="lobby-carousel" aria-label="Danh sách mini game">
+        <article class="game-card big card-slots" data-game="slots" tabindex="0">
+          <span class="gc-tag hot">HOT!</span>
+          <span class="gc-pill">MINI GAME</span>
+          <div class="gc-art"><svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><use href="#sym-mascot-slots"></use></svg></div>
+          <div class="gc-info">
+            <h3 class="gc-title">LUCKY <em>REELS</em></h3>
+            <p class="gc-sub">Quay 3 trục • Thắng x100</p>
+            <span class="gc-play">▶ CHƠI NGAY</span>
+          </div>
+        </article>
+        <article class="game-card big card-memory" data-game="memory" tabindex="0">
+          <span class="gc-tag new">MỚI</span>
+          <span class="gc-pill">MINI GAME</span>
+          <div class="gc-art"><svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><use href="#sym-mascot-owl"></use></svg></div>
+          <div class="gc-info">
+            <h3 class="gc-title">MEMORY <em>MATCH</em></h3>
+            <p class="gc-sub">Tìm cặp • Thưởng tới 100 coin</p>
+            <span class="gc-play">▶ CHƠI NGAY</span>
+          </div>
+        </article>
+        <article class="game-card big card-highlow" data-game="highlow" tabindex="0">
+          <span class="gc-tag hot">HOT!</span>
+          <span class="gc-pill">MINI GAME</span>
+          <div class="gc-art"><svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><use href="#sym-mascot-king"></use></svg></div>
+          <div class="gc-info">
+            <h3 class="gc-title">HIGH <em>OR LOW</em></h3>
+            <p class="gc-sub">Đoán bài • Rút tiền thắng</p>
+            <span class="gc-play">▶ CHƠI NGAY</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel" id="leaderboard-panel">
+        <h3>🏆 Bảng xếp hạng</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>#</th><th>Người chơi</th><th>Coin</th><th>Tổng thắng</th></tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lobby-bottom-nav" aria-label="Điều hướng nhanh">
+        <button class="bnav-btn active" id="bnav-lobby" type="button"><span>🎰</span><small>Sảnh</small></button>
+        <button class="bnav-btn" id="bnav-leaderboard" type="button"><span>🏆</span><small>Xếp hạng</small></button>
+        <button class="bnav-btn locked" type="button" disabled title="Sắp ra mắt"><span>🎯</span><small>Nhiệm vụ 🔒</small></button>
+        <button class="bnav-btn locked" type="button" disabled title="Sắp ra mắt"><span>🛒</span><small>Cửa hàng 🔒</small></button>
+        <button class="bnav-btn" id="bottom-admin-btn" type="button" hidden><span>🛠</span><small>Quản trị</small></button>
+      </div>
+    </section>
+
+    <!-- ============ SLOTS ============ -->
+    <section id="view-slots" class="view game-view theme-slots">
+      <div class="game-topbar">
+        <button class="btn btn-ghost back-btn" data-back type="button">← Về sảnh game</button>
+        <div class="game-head">
+          <h2>🎰 Lucky Reels</h2>
+          <p class="muted">Chọn mức cược rồi nhấn QUAY. Ba biểu tượng giống nhau trúng thưởng lớn!</p>
+        </div>
+      </div>
+
+      <div class="jackpot-bar">
+        <div class="jp-pill jp-grand"><span>ĐẶC BIỆT</span><b>x100</b></div>
+        <div class="jp-pill jp-major"><span>GIẢI NHẤT</span><b>x40</b></div>
+        <div class="jp-pill jp-minor"><span>GIẢI NHÌ</span><b>x20</b></div>
+        <div class="jp-pill jp-mini"><span>GIẢI BA</span><b>x12</b></div>
+      </div>
+
+      <div class="slots-layout">
+        <div class="panel slots-machine cabinet">
+          <div class="cabinet-top">
+            <span class="cabinet-logo">🎰 LUCKY REELS</span>
+            <span class="cabinet-bulbs" aria-hidden="true"></span>
+          </div>
+          <div class="payline-tag">◆ ĐƯỜNG TRẢ THƯỞNG: HÀNG GIỮA ◆</div>
+          <div class="reels-frame">
+            <div class="reels">
+              <div class="reel" id="reel-0">
+                <span class="reel-cell"><span class="reel-symbol"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-star"></use></svg></span></span>
+                <span class="reel-cell mid"><span class="reel-symbol"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-cherry"></use></svg></span></span>
+                <span class="reel-cell"><span class="reel-symbol"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-bell"></use></svg></span></span>
+              </div>
+              <div class="reel" id="reel-1">
+                <span class="reel-cell"><span class="reel-symbol"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-lemon"></use></svg></span></span>
+                <span class="reel-cell mid"><span class="reel-symbol"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-bell"></use></svg></span></span>
+                <span class="reel-cell"><span class="reel-symbol"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-diamond"></use></svg></span></span>
+              </div>
+              <div class="reel" id="reel-2">
+                <span class="reel-cell"><span class="reel-symbol"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-cherry"></use></svg></span></span>
+                <span class="reel-cell mid"><span class="reel-symbol"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-star"></use></svg></span></span>
+                <span class="reel-cell"><span class="reel-symbol"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-seven"></use></svg></span></span>
+              </div>
+            </div>
+          </div>
+          <div id="slots-win-banner" class="win-banner slots-win" hidden></div>
+          <div id="slots-message" class="game-message">Chọn mức cược và quay thử vận may!</div>
+          <div class="bet-row" id="slots-bets">
+            <span class="bet-label">Mức cược:</span>
+            <button class="bet-btn" data-bet="10" type="button">10</button>
+            <button class="bet-btn" data-bet="25" type="button">25</button>
+            <button class="bet-btn" data-bet="50" type="button">50</button>
+            <button class="bet-btn" data-bet="100" type="button">100</button>
+          </div>
+          <div class="slot-actions">
+            <button id="slots-maxbet" class="btn btn-maxbet" type="button" title="Đặt cược tối đa 100 coin">MAX<br><small>CƯỢC 100</small></button>
+            <button id="slots-spin-btn" class="btn btn-spin btn-big" type="button">QUAY 🎲</button>
+          </div>
+        </div>
+        <aside class="panel paytable-panel">
+          <h3>📜 Bảng trả thưởng</h3>
+          <ul class="paytable">
+            <li><span class="pay-icons"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-seven"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-seven"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-seven"></use></svg></span><b>x100</b></li>
+            <li><span class="pay-icons"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-diamond"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-diamond"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-diamond"></use></svg></span><b>x40</b></li>
+            <li><span class="pay-icons"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-star"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-star"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-star"></use></svg></span><b>x20</b></li>
+            <li><span class="pay-icons"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-bell"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-bell"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-bell"></use></svg></span><b>x12</b></li>
+            <li><span class="pay-icons"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-cherry"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-cherry"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-cherry"></use></svg></span><b>x8</b></li>
+            <li><span class="pay-icons"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-lemon"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-lemon"></use></svg><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-lemon"></use></svg></span><b>x6</b></li>
+            <li><span>2 biểu tượng trùng nhau</span><b>x1 (hoàn cược)</b></li>
+          </ul>
+          <p class="muted small">Tỷ lệ hoàn trả lý thuyết khoảng 93% – quay càng lâu càng dễ hết coin, hãy chơi vui nhé!</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ MEMORY ============ -->
+    <section id="view-memory" class="view game-view theme-memory">
+      <div class="game-topbar">
+        <button class="btn btn-ghost back-btn" data-back type="button">← Về sảnh game</button>
+        <div class="game-head">
+          <h2>🧠 Memory Match</h2>
+          <p class="muted">Lật thẻ để tìm 8 cặp biểu tượng giống nhau. Càng ít lượt, thưởng càng cao!</p>
+        </div>
+      </div>
+      <div class="memory-layout">
+        <div class="panel memory-board">
+          <div class="cabinet-top">
+            <span class="cabinet-logo">🧠 MEMORY MATCH</span>
+            <span class="cabinet-bulbs" aria-hidden="true"></span>
+          </div>
+          <div class="memory-stats">
+            <span class="stat-pill">🎯 Lượt lật: <b id="memory-moves">0</b></span>
+            <span class="stat-pill">⏱ Thời gian: <b id="memory-time">00:00</b></span>
+            <span class="stat-pill">💎 Cặp: <b id="memory-pairs">0</b>/8</span>
+          </div>
+          <div class="progress-track"><div id="memory-progress" class="progress-fill"></div></div>
+          <div id="memory-grid" class="memory-grid"></div>
+          <div id="memory-win-banner" class="win-banner" hidden>🏆 <span id="memory-win-text">CHIẾN THẮNG!</span></div>
+          <div id="memory-status" class="game-message">Lật thẻ để bắt đầu.</div>
+          <button id="memory-restart" class="btn btn-spin btn-block" type="button">CHƠI LẠI VÁN MỚI 🔄</button>
+        </div>
+        <aside class="panel">
+          <h3>🎁 Luật chơi &amp; thưởng</h3>
+          <ul class="rules">
+            <li>Lật 2 thẻ mỗi lượt, nếu cùng biểu tượng thì cặp đó được giữ lại.</li>
+            <li>Hoàn thành 8 cặp để nhận thưởng coin (không mất phí tham gia).</li>
+            <li>Thưởng = 140 − 5 × số lượt lật, tối thiểu 30 coin, tối đa 100 coin.</li>
+          </ul>
+          <div class="reward-ladder">
+            <div class="ladder-row"><span>🥇 Hoàn hảo (≤ 9 lượt)</span><b>95–100 🪙</b></div>
+            <div class="ladder-row"><span>🥈 Khéo léo (10–14 lượt)</span><b>70–90 🪙</b></div>
+            <div class="ladder-row"><span>🥉 Hoàn thành (15+ lượt)</span><b>30–65 🪙</b></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ HIGH-LOW ============ -->
+    <section id="view-highlow" class="view game-view theme-highlow">
+      <div class="game-topbar">
+        <button class="btn btn-ghost back-btn" data-back type="button">← Về sảnh game</button>
+        <div class="game-head">
+          <h2>🃏 High or Low</h2>
+          <p class="muted">Đoán lá tiếp theo cao hơn (Higher) hay thấp hơn (Lower) lá đang lật. Đúng liên tiếp để tăng tiền rút, sai là mất tiền cược ván đó.</p>
+        </div>
+      </div>
+      <div class="hl-layout">
+        <div class="panel hl-table">
+          <div class="cabinet-top">
+            <span class="cabinet-logo">🃏 HIGH OR LOW</span>
+            <span class="cabinet-bulbs" aria-hidden="true"></span>
+          </div>
+          <div class="hl-arena">
+            <svg class="hl-chips left" viewBox="0 0 120 100" aria-hidden="true"><use href="#sym-chips"></use></svg>
+            <svg class="hl-chips right" viewBox="0 0 120 100" aria-hidden="true"><use href="#sym-chips"></use></svg>
+            <div class="hl-card-slot">
+              <small class="hl-card-label">LÁ HIỆN TẠI</small>
+              <div class="card-pedestal">
+                <div class="playing-card face-down" id="hl-current"><span class="card-back-icon">✦</span></div>
+              </div>
+            </div>
+            <div class="hl-vs"><span>VS</span></div>
+            <div class="hl-card-slot">
+              <small class="hl-card-label">LÁ TIẾP THEO</small>
+              <div class="card-pedestal">
+                <div class="playing-card face-down" id="hl-next"><span class="card-back-icon">✦</span></div>
+              </div>
+            </div>
+          </div>
+          <div id="hl-status" class="game-message">Chọn mức cược và bắt đầu ván mới.</div>
+          <div class="bet-row" id="hl-bets">
+            <span class="bet-label">Mức cược:</span>
+            <button class="bet-btn" data-bet="10" type="button">10</button>
+            <button class="bet-btn" data-bet="25" type="button">25</button>
+            <button class="bet-btn" data-bet="50" type="button">50</button>
+            <button class="bet-btn" data-bet="100" type="button">100</button>
+          </div>
+          <div class="hl-controls">
+            <button id="hl-start" class="btn btn-gold" type="button">Bắt đầu ván ▶</button>
+            <button id="hl-higher" class="btn btn-green" type="button" disabled>⬆ Higher</button>
+            <button id="hl-lower" class="btn btn-blue" type="button" disabled>⬇ Lower</button>
+            <button id="hl-cashout" class="btn btn-purple" type="button" disabled>Rút tiền 💰</button>
+          </div>
+        </div>
+        <aside class="panel hl-side">
+          <h3>💰 Ván đang chơi</h3>
+          <div class="hl-stat-card"><small>Tiền cược</small><b id="hl-bet-display">0</b></div>
+          <div class="hl-stat-card"><small>Chuỗi thắng</small><b id="hl-streak">0</b></div>
+          <div class="hl-stat-card highlight"><small>Tiền có thể rút</small><b id="hl-pot">0</b></div>
+          <p class="muted small">Luật: mỗi lần đoán đúng, tiền rút tăng thêm 1 lần cược. Rút lúc nào cũng được sau khi đã thắng ít nhất 1 lượt. Lá bằng nhau sẽ được bốc lại (không tính thắng/thua).</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ ADMIN ============ -->
+    <section id="view-admin" class="view">
+      <div class="game-head">
+        <h2>🛠 Quản trị hệ thống</h2>
+        <p class="muted">Quản lý người chơi, cộng/trừ coin, xem hoạt động và reset dữ liệu.</p>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card"><small>Tổng người dùng</small><strong id="admin-total-users">0</strong></div>
+        <div class="stat-card"><small>Tổng coin trong hệ thống</small><strong id="admin-total-coins">0</strong></div>
+      </div>
+
+      <div class="panel">
+        <h3>➕ Tạo người chơi mới</h3>
+        <form id="admin-create-form" class="admin-create-form" autocomplete="off">
+          <input id="admin-new-username" class="input" type="text" placeholder="Tên đăng nhập" maxlength="16" required>
+          <input id="admin-new-password" class="input" type="text" placeholder="Mật khẩu" required>
+          <input id="admin-new-coins" class="input" type="number" min="0" step="100" value="1000" title="Coin khởi tạo">
+          <button class="btn btn-green" type="submit">Tạo tài khoản</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>👥 Danh sách người dùng</h3>
+        <div class="table-wrap">
+          <table class="table admin-table">
+            <thead>
+              <tr><th>Người chơi</th><th>Coin</th><th>Tổng thắng</th><th>Ngày tạo</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="admin-users-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>📜 Hoạt động gần đây</h3>
+        <ul id="admin-activity" class="activity-list"></ul>
+      </div>
+
+      <div class="panel danger-zone">
+        <h3>⚠️ Vùng nguy hiểm</h3>
+        <p class="muted small">Reset sẽ xóa toàn bộ người chơi (trừ admin) và đưa dữ liệu về trạng thái ban đầu.</p>
+        <button id="admin-reset-all" class="btn btn-danger" type="button">Reset toàn bộ dữ liệu</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="audio-hint" class="audio-hint" hidden>🎵 Chạm vào màn hình để bật âm thanh</div>
+
+<script src="app.js"></script>
+</body>
+</html>

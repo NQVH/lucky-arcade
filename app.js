@@ -177,18 +177,36 @@ function popCoins(amount, fromEl) {
 }
 
 /* ---------- state ---------- */
+const DEMO_ADMIN_USERNAMES = ['admin1', 'admin2', 'admin3', 'admin4', 'admin5'];
+
+function createDemoAdmin(username) {
+  return {
+    id: uid(),
+    username,
+    pass: hashPw('123456'),
+    role: 'admin',
+    coins: 999999,
+    totalWon: 0,
+    createdAt: Date.now(),
+    stats: {}
+  };
+}
+
 function defaultState() {
   return {
-    users: [{
-      id: uid(),
-      username: 'admin',
-      pass: hashPw('admin123'),
-      role: 'admin',
-      coins: 999999,
-      totalWon: 0,
-      createdAt: Date.now(),
-      stats: {}
-    }],
+    users: [
+      {
+        id: uid(),
+        username: 'admin',
+        pass: hashPw('admin123'),
+        role: 'admin',
+        coins: 999999,
+        totalWon: 0,
+        createdAt: Date.now(),
+        stats: {}
+      },
+      ...DEMO_ADMIN_USERNAMES.map(createDemoAdmin)
+    ],
     session: null,
     activity: []
   };
@@ -1075,14 +1093,14 @@ function bindAdmin() {
   });
 
   $('#admin-reset-all').addEventListener('click', () => {
-    if (!confirm('Bạn chắc chắn muốn reset toàn bộ dữ liệu? Mọi người chơi (trừ admin) và lịch sử hoạt động sẽ bị xóa.')) return;
+    if (!confirm('Bạn chắc chắn muốn reset toàn bộ dữ liệu? Người chơi và lịch sử hoạt động sẽ bị xóa, các tài khoản demo sẽ được tạo lại.')) return;
     state = defaultState();
     state.session = 'admin';
     logActivity('Admin đã reset toàn bộ dữ liệu hệ thống.');
     save();
     renderAdmin();
     updateHeader();
-    alert('Đã reset dữ liệu. Tài khoản admin: admin / admin123');
+    alert('Đã reset dữ liệu. Tài khoản demo: admin1, admin2, admin3, admin4, admin5 / 123456 (999.999 coin mỗi tài khoản). Tài khoản cũ: admin / admin123.');
   });
 }
 
@@ -1422,11 +1440,19 @@ function bindNav() {
 function init() {
   state = loadState();
   if (!Array.isArray(state.activity)) state.activity = [];
+  let addedDemoAdmins = false;
+  DEMO_ADMIN_USERNAMES.forEach(username => {
+    if (!state.users.some(user => user.username === username)) {
+      state.users.push(createDemoAdmin(username));
+      addedDemoAdmins = true;
+    }
+  });
   if (!state.users.some(u => u.role === 'admin')) {
     const admin = defaultState().users[0];
     admin.pass = hashPw('admin123');
     state.users.unshift(admin);
   }
+  if (addedDemoAdmins) save();
   if (state.session && !state.users.some(u => u.username === state.session)) {
     state.session = null;
   }
